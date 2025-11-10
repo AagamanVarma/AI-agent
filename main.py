@@ -189,25 +189,13 @@ class AIAgent:
         while True:
             try:
                 response = self.client.messages.create(
-                    # model="claude-sonnet-4-5-20250929",
+                    #model="claude-sonnet-4-5-20250929",
                     model="claude-3-haiku-20240307",
                     max_tokens=4096,
                     system="You are a helpful coding assistant operating in a terminal environment. Output only plain text without markdown formatting, as your responses appear directly in the terminal. Be concise but thorough, providing clear and practical advice with a friendly tone. Don't use any asterisk characters in your responses.",
                     messages=self.messages,
                     tools=tool_schemas,
                 )
-                # def chat(self, user_input: str) -> str:
-                #     model = "claude-3-haiku-20240307"
-                #     if any(word in user_input.lower() for word in ["read", "edit", "file", "list"]):
-                #         model = "claude-3-sonnet-20241022"
-                #
-                #     response = self.client.messages.create(
-                #         model=model,
-                #         max_tokens=4096,
-                #         system="You are a helpful coding assistant...",
-                #         messages=self.messages,
-                #         tools=self.tools if "sonnet" in model else None,
-                #     )
 
                 assistant_message = {"role": "assistant", "content": []}
 
